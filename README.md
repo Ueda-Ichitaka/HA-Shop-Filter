@@ -21,19 +21,19 @@ There are several modules to the whole project:
 
 ![Mainboard PCB layout](docs/mainboard_v5_pcb_layout.png)
 
-For the Mainboard exists a PCB design done in KiCad. It expects an ESP32 38Pin layout, however you can use any other ESP module that has 3V3 and 5V outlets if you modify the PCB design. The sockets connecting the push buttons and sensors are designed to be connected directly to the respective modules. Refer to the schematic for details. My workshop has these wodden beams built into them, so I used those to mount the sensors and the push buttons.
+For the Mainboard exists a PCB design done in KiCad. It expects an ESP32 38Pin layout, however you can use any other ESP module that has 3V3 and 5V outlets if you modify the PCB design. The sockets connecting the push buttons and sensors are designed to be connected directly to the respective modules. Refer to the schematic for details. My workshop has these wooden beams built into them, so I used those to mount the sensors and the push buttons.
 
-The bush buttons will power on the respective filter units without the need to log into your homeassistant dashboard.
+The push buttons will power on the respective filter units without the need to log into your homeassistant dashboard.
 
-The relay modules have to be powered by 5V to funtion correctly.
+The relay modules have to be powered by 5V to function correctly.
 
 ![Relay wiring sketch](docs/relay_wiring_sketch.jpg)
 
-The fan mounting grid supports several different fan sizes. It is possible to mount 2x 120mm fans, 1x 200mm fan, or 4x NAS/server fans (2x 78 mm and 2x [x]fans). All mount using M3 or M4 screws, depending on your fans. Make sure to select a length suitable to your fan depth. Space for M3/M4 nuts is incorporated into the model For my main filter module, I chose heavy duty server 120mm fans that draw 2 amsp each but feature unmatched air pressure. I configured my fans to suck the polluted air from around and push it into the filter. This will trap the dust inbetween the fans and the filter. When the filter is saturated, remove the filter and remove the dust.
+The fan mounting grid supports several different fan sizes. It is possible to mount 2x 120mm fans, 1x 200mm fan, or 4x NAS/server fans (2x 78 mm and 2x [x]fans). All mount using M3 or M4 screws, depending on your fans. Make sure to select a length suitable to your fan depth. Space for M3/M4 nuts is incorporated into the model. For my main filter module, I chose heavy duty server 120mm fans that draw 2 amps each but feature unmatched air pressure. I configured my fans to suck the polluted air from around and push it into the filter. This will trap the dust in between the fans and the filter. When the filter is saturated, remove the filter and remove the dust.
 
 Remaining free space on 120mm setups are covered with the included covers, I glued them in place on the final assembly. The filter itself is held in place using 4 corner brackets. The filter housing model itself has to be cut up on most printers, so I included the setup I used with my Core One as dedicated print profile. Simply glue together both halves using superglue and make sure, all seams are positioned correctly.
 
-The filter modules have hooks desined for hanging them from the ceiling. There is an additional model which I did not use in the final build that is designed to mount the fan cable hub PCB and be weaved onto the filter hanging thread. A basic Fan hub PCB is included in the finished PCBS, two other layouts are included with the unfinished PCBs. I ended up not using PCB designs for everything due to time constraints and KiCad learning curves. At some point I just soldered most circuits using 5x7cm prototyping boards, which is also the layout the cover boxes are modeled for. I included the unfinished PCB designs in this post for other makers to make use of them and improve upon my design.
+The filter modules have hooks designed for hanging them from the ceiling. There is an additional model which I did not use in the final build that is designed to mount the fan cable hub PCB and be weaved onto the filter hanging thread. A basic Fan hub PCB is included in the finished PCBs, two other layouts are included with the unfinished PCBs. I ended up not using PCB designs for everything due to time constraints and KiCad learning curves. At some point I just soldered most circuits using 5x7cm prototyping boards, which is also the layout the cover boxes are modeled for. I included the unfinished PCB designs in this post for other makers to make use of them and improve upon my design.
 
 I added the ESPHome configuration in [esphome/esphome.yaml.txt](esphome/esphome.yaml.txt). It currently does not use the sensor measurements to automatically switch on filter units, but it should be possible. You need to collect some measurements first in order to determine, which thresholds are needed at your place.
 
@@ -57,9 +57,9 @@ BOM:
 - Crimping Tools
 - Wire Cutters
 
-I got a manufactured version of the mainboard PCB from [Aisler](https://aisler.net/) and I am pretty happy with their work
+I got a manufactured version of the mainboard PCB from [Aisler](https://aisler.net/) and I am pretty happy with their work.
 
-This is one of my biggest and longest finished projects at this point. It took a lot of time and ressources. A lot of planning and re-planning. So if you like this project, please consider leaving boosts and a coffee tip.
+This is one of my biggest and longest finished projects at this point. It took a lot of time and resources. A lot of planning and re-planning. So if you like this project, please consider leaving boosts and a coffee tip.
 
 ## Gallery
 
