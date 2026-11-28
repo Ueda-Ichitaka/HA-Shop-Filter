@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Fan Hub 2 fans 2 pins v3")(type "KiCad")(uri "$(KIPRJMOD)/Fan Hub 2 fans 2 pins v3.pretty")(options "")(descr ""))
+)

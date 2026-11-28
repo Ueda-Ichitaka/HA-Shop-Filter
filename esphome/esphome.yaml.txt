@@ -1,0 +1,209 @@
+esphome:
+  name: shop-filter
+  friendly_name: Shop Filter
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+  encryption:
+    key: [YOUR_KEY]
+
+ota:
+  - platform: esphome
+    password: [YOUR_PW]
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Shop-Filter Fallback Hotspot"
+    password: [YOUR_PW]
+
+captive_portal:
+
+
+
+# I2C bus for the BME680 devices
+i2c:
+  - id: "i2cbus_bme"
+    sda: GPIO21
+    scl: GPIO22
+    scan: true
+
+# BME680 devices using BSEC library
+bme680_bsec:
+  - id: bme680_internal
+    i2c_id: "i2cbus_bme"
+    address: 0x76
+  - id: bme680_external
+    i2c_id: "i2cbus_bme"
+    address: 0x77
+
+sensor:
+  - platform: adc
+    pin: GPIO36  # alternative: GPIO15
+    name: "Smoke sensor"
+    id: smk
+    update_interval: 60s
+    filters:
+      - multiply: 100
+    unit_of_measurement: "%"
+    icon: "mdi:percent"
+
+  # Sensors for the external BME680 device
+  - platform: bme680_bsec
+    bme680_bsec_id: bme680_external
+    temperature:
+      name: "Temperature"
+    pressure:
+      name: "Pressure"
+    humidity:
+      name: "Humidity"
+    iaq:
+      name: "IAQ"
+      id: iaq
+    co2_equivalent:
+      name: "CO2eq"
+    breath_voc_equivalent:
+      name: "VOCeq"
+    gas_resistance:
+      name: "Gas Resistance"
+    iaq_accuracy:
+      name: "IAQaccuracy"
+
+text_sensor:
+  - platform: template
+    name: "BME68x IAQ Classification"
+    lambda: |-
+      if ( int(id(iaq).state) <= 50) {
+        return {"Excellent"};
+      }
+      else if (int(id(iaq).state) >= 51 && int(id(iaq).state) <= 100) {
+        return {"Good"};
+      }
+      else if (int(id(iaq).state) >= 101 && int(id(iaq).state) <= 150) {
+        return {"Lightly polluted"};
+      }
+      else if (int(id(iaq).state) >= 151 && int(id(iaq).state) <= 200) {
+        return {"Moderately polluted"};
+      }
+      else if (int(id(iaq).state) >= 201 && int(id(iaq).state) <= 250) {
+        return {"Heavily polluted"};
+      }
+      else if (int(id(iaq).state) >= 251 && int(id(iaq).state) <= 350) {
+        return {"Severely polluted"};
+      }
+      else if (int(id(iaq).state) >= 351) {
+        return {"Extremely polluted"};
+      }
+      else {
+        return {"error"};
+      }
+
+switch:
+  - platform: gpio
+    pin: GPIO27
+    name: "Relais 1"
+    id: relais_1
+    on_turn_on:
+        - light.turn_on: led_button_1
+    on_turn_off:
+        - light.turn_off: led_button_1
+
+  - platform: gpio
+    pin: GPIO26
+    name: "Relais 2"
+    id: relais_2
+    on_turn_on:
+        - light.turn_on: led_button_2
+    on_turn_off:
+        - light.turn_off: led_button_2
+
+  - platform: gpio
+    pin: GPIO25
+    name: "Relais 3"
+    id: relais_3
+    on_turn_on:
+        - light.turn_on: led_button_3
+    on_turn_off:
+        - light.turn_off: led_button_3
+
+
+binary_sensor:
+  - platform: gpio
+    pin:
+      number: GPIO19
+      inverted: true
+      mode:
+        input: true
+        pullup: true
+    name: "LED Button 1"
+    id: button_1
+    on_press:
+      then:
+        - switch.turn_on: relais_1
+        - light.turn_on: led_button_1
+    on_release:
+      then:
+        - switch.turn_off: relais_1
+        - light.turn_off: led_button_1
+
+  - platform: gpio
+    pin:
+      number: GPIO5
+      inverted: true
+      mode:
+        input: true
+        pullup: true
+    name: "LED Button 2"
+    id: button_2
+    on_press:
+      then:
+        - switch.turn_on: relais_2
+        - light.turn_on: led_button_2
+    on_release:
+      then:
+        - switch.turn_off: relais_2
+        - light.turn_off: led_button_2
+
+  - platform: gpio
+    pin:
+      number: GPIO16
+      inverted: true
+      mode:
+        input: true
+        pullup: true
+    name: "LED Button 3"
+    id: button_3
+    on_press:
+      then:
+        - switch.turn_on: relais_3
+        - light.turn_on: led_button_3
+    on_release:
+      then:
+        - switch.turn_off: relais_3
+        - light.turn_off: led_button_3
+
+
+
+light:
+  - platform: status_led
+    id: led_button_1
+    pin: GPIO18
+
+  - platform: status_led
+    id: led_button_2
+    pin: GPIO17
+
+  - platform: status_led
+    id: led_button_3
+    pin: GPIO4

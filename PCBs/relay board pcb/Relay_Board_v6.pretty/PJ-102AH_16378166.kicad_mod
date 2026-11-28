@@ -1,0 +1,198 @@
+(footprint "PJ-102AH_16378166"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Package for DC-10 powerjack\n\nManufactured by Cliff. DC power connector 14mm x 9mm.\n\nhttp://www.farnell.com/datasheets/317160.pdf Datasheet")
+	(property "Reference" "REF**"
+		(at 0 -6.35 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "04c88d06-2770-46f9-9f62-34b919d968aa")
+		(effects
+			(font
+				(size 1.1684 1.1684)
+				(thickness 0.1016)
+			)
+			(justify top)
+		)
+	)
+	(property "Value" "PJ-102AH_16378166"
+		(at 0 7.62 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "9aac5dc2-16b9-4944-aaff-99a91a8b07b8")
+		(effects
+			(font
+				(size 1.1684 1.1684)
+				(thickness 0.1016)
+			)
+			(justify bottom)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "62b4ab84-e1a0-42f0-851c-35df99952e56")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4ebfb18d-174b-43f3-85d2-50b03e67218c")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -7.5 -4.8)
+		(end -7.5 4.8)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c878dbde-c20f-4e75-bad3-48b313f3b209")
+	)
+	(fp_line
+		(start -7.5 4.8)
+		(end -5.5 4.8)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "33887614-c64e-4458-9512-a2036a3e084b")
+	)
+	(fp_line
+		(start -5.5 -4.8)
+		(end -7.5 -4.8)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "cb00efc0-866d-4e57-8455-533f30b3e0aa")
+	)
+	(fp_line
+		(start 3.5 -4.8)
+		(end 7.5 -4.8)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "541d69d2-855b-4ed0-8c8d-d8733fbf4e63")
+	)
+	(fp_line
+		(start 5.576818 4.8)
+		(end 7.5 4.8)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "24e05705-3877-44d5-8d17-4a5267ba71c5")
+	)
+	(fp_line
+		(start 7.5 -4.8)
+		(end 7.5 -2.1)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9801ac59-0b56-4d90-9d6f-08ad9a1491fd")
+	)
+	(fp_line
+		(start 7.5 4.8)
+		(end 7.5 2.2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "7a536097-5e75-4dc1-80df-925100ce6dd6")
+	)
+	(fp_line
+		(start -7.2 -4.5)
+		(end -7.2 4.5)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "1c34071c-7a67-4464-a684-9d01e1070481")
+	)
+	(fp_line
+		(start -7.2 4.5)
+		(end 7.2 4.5)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "467ac939-b035-43cf-9ded-458f5a4a9e34")
+	)
+	(fp_line
+		(start 7.2 -4.5)
+		(end -7.2 -4.5)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "1d6055aa-343e-4713-aeb3-8de955c856dc")
+	)
+	(fp_line
+		(start 7.2 4.5)
+		(end 7.2 -4.5)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "0de29518-337d-44c3-a730-d8a2457ee07b")
+	)
+	(pad "1" thru_hole circle
+		(at 6.5 0 90)
+		(size 3 3)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0.1016)
+		(thermal_bridge_angle 0)
+		(uuid "1d471ffb-33a4-4c2d-8f93-4e3da023bc4f")
+	)
+	(pad "2" thru_hole circle
+		(at 0.5 0 90)
+		(size 3 3)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0.1016)
+		(thermal_bridge_angle 0)
+		(uuid "3fdc4d59-b11c-4826-b8f0-dd78396fcb7b")
+	)
+	(pad "3" thru_hole circle
+		(at 3.5 4.7)
+		(size 3 3)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0.1016)
+		(thermal_bridge_angle 0)
+		(uuid "04bc014c-5a70-4963-b7e0-6c670c6a93de")
+	)
+	(embedded_fonts no)
+)

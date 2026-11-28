@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "mainboard_v5")(type "KiCad")(uri "$(KIPRJMOD)/mainboard_v5.pretty")(options "")(descr ""))
+)

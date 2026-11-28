@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 0)
+  (lib (name "Fan Hub 2 fans 3 pins v2-eagle-import")(type "KiCad")(uri "${KIPRJMOD}/Fan Hub 2 fans 3 pins v2-eagle-import.kicad_sym")(options "")(descr ""))
+)
